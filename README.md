@@ -35,3 +35,7 @@ Desktop widget (today's total + top apps):
 Click the widget for any past day:
 
 ![Detail view](screenshots/detail.png)
+
+Full desktop (widget top-right, detail window open):
+
+![Full desktop](screenshots/desktop.jpg)

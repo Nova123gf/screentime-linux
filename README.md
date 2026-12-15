@@ -26,3 +26,12 @@ Needs: `sudo apt install x11-utils x11-xserver-utils python3-gi gir1.2-gtk-3.0`
 Everything else is untested. XFCE/MATE/KDE-on-X11 should work (they use the same X11 tools); please open an issue with your result.
 
 Uninstall: `bash install.sh --uninstall` (data is kept).
+
+## Screenshots
+Desktop widget (today's total + top apps):
+
+![Widget](screenshots/widget.png)
+
+Click the widget for any past day:
+
+![Detail view](screenshots/detail.png)

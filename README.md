@@ -18,10 +18,24 @@ Needs: `sudo apt install x11-utils x11-xserver-utils python3-gi gir1.2-gtk-3.0`
 - Samples every 5 s: screen on + unlocked -> adds time to the active window's app.
 - Writes to `~/.local/share/screentime/YYYY-MM.tsv` every 60 s with fsync, so a sudden power cut loses at most a minute.
 - Waits for NTP clock sync before writing (for machines whose clock is wrong at boot). Set `SCREENTIME_TRUST_CLOCK=1` to skip that.
-- Wayland is not supported yet (no generic active-window API).
+- Wayland: supported on KDE Plasma only (see the KDE section below). GNOME/Wayland is not supported yet (no generic active-window API).
+
+## KDE Plasma edition (Wayland or X11)
+A separate file, `screentime_kde.py`, for KDE Plasma. Same data files and same widget, but the X11 tools are replaced.
+
+    curl -fsSL https://raw.githubusercontent.com/Nova123gf/screentime-linux/main/install_kde.sh | bash
+
+Needs Python 3 with GTK 3 (`python3-gi`) and `qdbus` (Qt6). Both are already present on Bazzite. Everything installs under `~/.local` and `~/.config/autostart`, so it survives immutable-OS updates. Uninstall: `bash install_kde.sh --uninstall`.
+
+How it differs from the X11 edition:
+- Active app: a tiny KWin script reports focus changes over D-Bus (the tracker loads it and reloads it if KWin restarts).
+- Screen on/off: `/sys/class/drm/*/dpms`. Locked: `org.freedesktop.ScreenSaver`.
+- `screentime off` uses PowerDevil's "Turn Off Screen" action.
+- The widget and detail window run through XWayland so they can be pinned to the desktop.
 
 ## Tested on
 - Linux Mint Cinnamon (X11)
+- Bazzite (KDE Plasma 6.7, Wayland) with screentime_kde.py
 
 Everything else is untested. XFCE/MATE/KDE-on-X11 should work (they use the same X11 tools); please open an issue with your result.
 
